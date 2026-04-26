@@ -1,0 +1,140 @@
+/* Gruvbox Retro Tabliss Theme */
+
+:root {
+  --bg: #282828;
+  --bg-soft: #32302f;
+  --fg: #ebdbb2;
+  --fg-dim: #a89984;
+  --red: #cc241d;
+  --green: #98971a;
+  --yellow: #d79921;
+  --blue: #458588;
+  --purple: #b16286;
+  --aqua: #689d6a;
+  --orange: #d65d0e;
+}
+
+/* Main page */
+body {
+  background:
+    radial-gradient(circle at center, rgba(235, 219, 178, 0.05), transparent 45%),
+    linear-gradient(180deg, #1d2021 0%, var(--bg) 100%) !important;
+  color: var(--fg) !important;
+  font-family: "Iosevka Nerd Font", "JetBrains Mono", "Fira Code", monospace !important;
+  text-shadow: 0 0 4px rgba(235, 219, 178, 0.25);
+}
+
+/* Retro scanline overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.035),
+    rgba(255, 255, 255, 0.035) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  mix-blend-mode: overlay;
+  opacity: 0.35;
+  z-index: 9999;
+}
+
+/* Clock / main text */
+h1, h2, h3, p, span, div {
+  color: var(--fg) !important;
+}
+
+/* Big clock styling */
+[class*="time"],
+[class*="clock"] {
+  font-size: clamp(4rem, 12vw, 9rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  color: var(--yellow) !important;
+  text-shadow:
+    0 0 6px rgba(215, 153, 33, 0.5),
+    3px 3px 0 #1d2021;
+}
+
+/* Date / smaller text */
+[class*="date"],
+[class*="greeting"],
+[class*="quote"] {
+  color: var(--fg-dim) !important;
+  font-size: 1.1rem !important;
+}
+
+/* Search box */
+input,
+textarea {
+  background: var(--bg-soft) !important;
+  color: var(--fg) !important;
+  border: 2px solid var(--yellow) !important;
+  border-radius: 0 !important;
+  padding: 0.8rem 1rem !important;
+  font-family: inherit !important;
+  box-shadow:
+    4px 4px 0 #1d2021,
+    0 0 10px rgba(215, 153, 33, 0.25) !important;
+}
+
+input::placeholder {
+  color: var(--fg-dim) !important;
+}
+
+input:focus,
+textarea:focus {
+  outline: none !important;
+  border-color: var(--aqua) !important;
+  box-shadow:
+    4px 4px 0 #1d2021,
+    0 0 14px rgba(104, 157, 106, 0.45) !important;
+}
+
+/* Links */
+a {
+  color: var(--aqua) !important;
+  text-decoration: none !important;
+}
+
+a:hover {
+  color: var(--yellow) !important;
+  text-shadow: 0 0 6px rgba(215, 153, 33, 0.6);
+}
+
+/* Cards / widgets */
+[class*="card"],
+[class*="widget"],
+[class*="container"] {
+  background: rgba(50, 48, 47, 0.78) !important;
+  border: 2px solid #504945 !important;
+  border-radius: 0 !important;
+  box-shadow:
+    6px 6px 0 #1d2021,
+    inset 0 0 0 1px rgba(235, 219, 178, 0.08) !important;
+}
+
+/* Buttons */
+button {
+  background: var(--bg-soft) !important;
+  color: var(--fg) !important;
+  border: 2px solid var(--fg-dim) !important;
+  border-radius: 0 !important;
+  font-family: inherit !important;
+  box-shadow: 3px 3px 0 #1d2021 !important;
+}
+
+button:hover {
+  color: var(--bg) !important;
+  background: var(--yellow) !important;
+  border-color: var(--yellow) !important;
+}
+
+/* Selection */
+::selection {
+  background: var(--yellow);
+  color: var(--bg);
+}

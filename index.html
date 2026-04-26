@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="clock" id="clock"></div>
+
+<input type="text" placeholder="Search..." onkeydown="if(event.key==='Enter'){window.location='https://www.google.com/search?q='+this.value;}">
+
+<script>
+function updateClock() {
+  const now = new Date();
+  const time = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+  document.getElementById("clock").textContent = time;
+}
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+</body>
+</html>
